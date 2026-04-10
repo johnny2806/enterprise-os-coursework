@@ -1,6 +1,7 @@
 <script>
   // --- SYSTEM CONSTANTS ---
   const ROLES = { USER: "user", ADMIN: "admin" };
+  const API_URL = "http://localhost:8000";
 
   // --- STATE MANAGEMENT ---
   let username = $state("");
@@ -32,7 +33,7 @@
       ? { username, password }
       : { username, password, role };
     try {
-      const res = await fetch(`http://10.0.0.2:8000${endpoint}`, {
+      const res = await fetch(`${API_URL}${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -55,7 +56,7 @@
   }
 
   async function logout() {
-    await fetch("http://10.0.0.2:8000/api/logout", {
+    await fetch(`${API_URL}/api/logout`, {
       method: "POST",
       credentials: "include",
     });
@@ -66,14 +67,14 @@
   }
 
   async function fetchApprovedIdeas() {
-    const res = await fetch("http://10.0.0.2:8000/api/ideas", {
+    const res = await fetch(`${API_URL}/api/ideas`, {
       credentials: "include",
     });
     if (res.ok) ideas = await res.json();
   }
 
   async function fetchPendingIdeas() {
-    const res = await fetch("http://10.0.0.2:8000/api/admin/pending", {
+    const res = await fetch(`${API_URL}/api/admin/pending`, {
       credentials: "include",
     });
     if (res.ok) pendingIdeas = await res.json();
@@ -81,7 +82,7 @@
 
   async function submitIdea() {
     if (!newIdeaContent.trim()) return;
-    const res = await fetch("http://10.0.0.2:8000/api/ideas", {
+    const res = await fetch(`${API_URL}/api/ideas`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -98,7 +99,7 @@
   }
 
   async function toggleLike(id) {
-    const res = await fetch(`http://10.0.0.2:8000/api/ideas/like/${id}`, {
+    const res = await fetch(`${API_URL}/api/ideas/like/${id}`, {
       method: "POST",
       credentials: "include",
     });
@@ -106,7 +107,7 @@
   }
 
   async function toggleDislike(id) {
-    const res = await fetch(`http://10.0.0.2:8000/api/ideas/dislike/${id}`, {
+    const res = await fetch(`${API_URL}/api/ideas/dislike/${id}`, {
       method: "POST",
       credentials: "include",
     });
@@ -114,7 +115,7 @@
   }
 
   async function fetchComments(ideaId) {
-    const res = await fetch(`http://10.0.0.2:8000/api/comments/${ideaId}`, {
+    const res = await fetch(`${API_URL}/api/comments/${ideaId}`, {
       credentials: "include",
     });
     if (res.ok) ideaComments[ideaId] = await res.json();
@@ -123,7 +124,7 @@
   async function submitComment(ideaId) {
     const content = commentTexts[ideaId];
     if (!content?.trim()) return;
-    const res = await fetch(`http://10.0.0.2:8000/api/comments/${ideaId}`, {
+    const res = await fetch(`${API_URL}/api/comments/${ideaId}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -136,7 +137,7 @@
   }
 
   async function approveIdea(id) {
-    const res = await fetch(`http://10.0.0.2:8000/api/admin/approve/${id}`, {
+    const res = await fetch(`${API_URL}/api/admin/approve/${id}`, {
       method: "PATCH",
       credentials: "include",
     });
