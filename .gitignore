@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+.bun/
+
+# Environment Variables (Secure JWT_SECRET)
+.env
+.env.local
+
+# Build outputs
+dist/
+.svelte-kit/
+
+# OS files
+.DS_Store
+Thumbs.db

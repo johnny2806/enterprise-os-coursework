@@ -1,0 +1,14 @@
+{
+  "name": "server",
+  "module": "index.js",
+  "dependencies": {
+    "jose": "^6.2.2",
+    "package.json": "^2.0.1",
+    "postgres": "^3.4.8"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
